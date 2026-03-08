@@ -1,0 +1,48 @@
+When compiling C to remove "bloat" use the `strip` command.
+
+-g is for implement debug flags in executable.
+
+/*
+	ulimit -c unlimited
+	echo "./core" > /proc/sys/kernel/core_pattern
+*/
+use this to get core dumps localy to the "crash" for bettwe debuging.
+using gdb to look at core crash relative to program
+/*
+	gdb <exec> <core_dump>
+*/
+
+atoi() for string to int;
+
+%d - int
+%f %lf - float
+%s - string
+%c - char
+%zu - sizet
+%p - hex
+
+To print True or False from a boolean use:
+/*
+	printf("Your boolean variable is: %s", x ? "true" : "false");
+*/
+
+
+--- gdb commands ---
+
+run or r	Executes the program from start to end.
+break or b	Sets a breakpoint on a particular line.
+disable	Disables a breakpoint
+enable	Enables a disabled breakpoint.
+next or n	Executes the next line of code without diving into functions.
+step	Goes to the next instruction, diving into the function.
+list or l	Displays the code.
+print or p	Displays the value of a variable.
+quit or q	Exits out of GDB.
+clear	Clears all breakpoints.
+continue	Continues normal execution
+
+--- valgrind ---
+check for memory leaks in a program by using valgrind
+/*
+	valgrind --leak-check=full ./<exec>
+*/
