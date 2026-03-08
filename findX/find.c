@@ -11,6 +11,13 @@ enum options
     QUIT = 'q'
 };
 
+enum difficulty
+{
+    EASY = 'e',
+    NORMAL = 'n',
+    HARD = 'h'
+};
+
 /* Input command */
 char command;
 
@@ -23,8 +30,8 @@ bool gameOver = false;
 
 void menu()
 {
-    printf("--- Find X ---\n");
     printf("\n");
+    printf("--- Find X ---\n");
     printf("s) Start game\n");
     printf("h) How to play\n");
     printf("q) Quit\n");
@@ -33,8 +40,8 @@ void menu()
 
 void tutorial()
 {
-    printf("--- TUTORIAL ---\n");
     printf("\n");
+    printf("--- TUTORIAL ---\n");
     printf("Playing this simple game is pretty... simple.\n");
     printf("Simply type the X/Y coords of the 'X' character.\n");
     printf("Make sure you have capital letters when typing it in\n");
@@ -45,6 +52,16 @@ void tutorial()
     printf("\n");
 }
 
+void difficulties()
+{
+    printf("\n");
+    printf("--- DIFFICULTIES ---\n");
+    printf("%c) Easy\n", EASY);
+    printf("%c) Normal\n", NORMAL);
+    printf("%c) Hard\n", HARD);
+    printf("\n");
+}
+
 int main()
 {
     /* Print the "main menu" */
@@ -52,7 +69,7 @@ int main()
     
     /* TODO
      * Upload to github
-     * Implement dificulty
+     * Implement difficulty
      * easy uses .
      * medium uses #
      * and hard uses x (or something)
@@ -82,7 +99,16 @@ int main()
                 break;
         }
     }
+    
+    char difficulty;
+    
+    /* Print the game difficulties */
+    difficulties();
 
+    printf("Select Difficulty (Default Normal): ");
+    scanf(" %c", &difficulty);
+    printf("\n");
+    
     while(running)
     {
         int row, col;
@@ -116,7 +142,24 @@ int main()
             for(col = 0; col < X_SIZE; col++)
             {
                 if(row == rY && col == rX) { printf("X "); }
-                else { printf("# "); }
+                else
+                { 
+                    switch(difficulty)
+                    {
+                        case EASY:
+                            printf(". ");
+                            break;
+                        case NORMAL:
+                            printf("# ");
+                            break;
+                        case HARD:
+                            printf("x ");
+                            break;
+                        default:
+                            printf("# ");
+                            break;
+                    }
+                }
             }
             printf("\n");
         }
