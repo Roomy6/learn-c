@@ -67,14 +67,6 @@ int main()
     /* Print the "main menu" */
     menu();
     
-    /* TODO
-     * Upload to github
-     * Implement difficulty
-     * easy uses .
-     * medium uses #
-     * and hard uses x (or something)
-     */
-
     while(!running)
     {
         /* Get the command from the user */
